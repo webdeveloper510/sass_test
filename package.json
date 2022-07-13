@@ -42,9 +42,9 @@
     "remove:comments": "postcss css/style.comp.css --use postcss-discard-comments -o  css/style.uncomment.css",
     "prefix:css": "postcss css/style.uncomment.css --use autoprefixer -o css/style.prefix.css",
     "compress:css": "sass --no-error-css --style=compressed css/style.prefix.css css/style.min.css ",
-    "dev-server": "live-server --port=5500 --browser=firefox",
-    "start": "npm-run-all --parallel dev-server watch:sass",
-    "build:css": "npm-run-all compile:sass remove:comments prefix:css compress:css",
+    "dev-server": "node init && live-server --port=5500 --browser=firefox",
+    "start": "node init && npm-run-all --parallel dev-server watch:sass",
+    "build:css": "node init && npm-run-all compile:sass remove:comments prefix:css compress:css",
     "postwatch:sass": "npm-run-all compile:sass prefix:css compress:css",
     "precommit:staged": "lint-staged"
   },
